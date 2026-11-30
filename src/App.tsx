@@ -14,6 +14,7 @@ import { AuditLogPage } from './pages/AuditLogPage'
 import { SystemHealthPage } from './pages/SystemHealthPage'
 import { AdminsPage } from './pages/AdminsPage'
 import { WaitlistPage } from './pages/WaitlistPage'
+import { PilotApplicationsPage } from './pages/PilotApplicationsPage'
 import { NewsletterPage } from './pages/NewsletterPage'
 
 export default function App() {
@@ -78,6 +79,16 @@ export default function App() {
               <ProtectedRoute>
                 <Layout>
                   <WaitlistPage />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/pilot-applications"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <PilotApplicationsPage />
                 </Layout>
               </ProtectedRoute>
             }

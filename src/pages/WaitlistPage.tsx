@@ -3,13 +3,23 @@ import { Search, ListChecks } from 'lucide-react'
 import { api } from '../lib/api'
 import { PageHeader } from '../components/PageHeader'
 import { EmptyState } from '../components/EmptyState'
+import { Badge } from '../components/Badge'
 
 type WaitlistRow = {
   id: string
   name: string | null
   email: string
+  role: string | null
+  note: string | null
   created_at: string
   notified_at: string | null
+}
+
+const ROLE_LABELS: Record<string, string> = {
+  family: 'Family member',
+  caregiver: 'Caregiver',
+  recipient: 'Receiving care',
+  agency: 'Agency',
 }
 
 const PAGE_SIZE = 20
@@ -61,6 +71,8 @@ export function WaitlistPage() {
             <tr>
               <th className="px-5 py-3">Name</th>
               <th className="px-5 py-3">Email</th>
+              <th className="px-5 py-3">Role</th>
+              <th className="px-5 py-3">Note</th>
               <th className="px-5 py-3">Joined</th>
             </tr>
           </thead>
@@ -69,6 +81,12 @@ export function WaitlistPage() {
               <tr key={r.id} className="hover:bg-slate-50/80">
                 <td className="px-5 py-3 font-medium text-slate-900">{r.name || '(no name)'}</td>
                 <td className="px-5 py-3 text-slate-600">{r.email}</td>
+                <td className="px-5 py-3">
+                  {r.role ? <Badge variant="purple">{ROLE_LABELS[r.role] || r.role}</Badge> : <span className="text-slate-300">—</span>}
+                </td>
+                <td className="max-w-xs truncate px-5 py-3 text-slate-500" title={r.note || ''}>
+                  {r.note || <span className="text-slate-300">—</span>}
+                </td>
                 <td className="px-5 py-3 text-slate-400">{new Date(r.created_at).toLocaleString()}</td>
               </tr>
             ))}

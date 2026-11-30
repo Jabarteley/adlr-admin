@@ -12,6 +12,7 @@ import {
   LogOut,
   Mail,
   ListChecks,
+  ClipboardCheck,
   type LucideIcon,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
@@ -22,6 +23,7 @@ const NAV_ITEMS: { to: string; label: string; icon: LucideIcon; end?: boolean }[
   { to: '/users', label: 'Users', icon: Users },
   { to: '/networks', label: 'Networks', icon: Share2 },
   { to: '/waitlist', label: 'Waitlist', icon: ListChecks },
+  { to: '/pilot-applications', label: 'Pilot Applications', icon: ClipboardCheck },
   { to: '/newsletter', label: 'Newsletter', icon: Mail },
   { to: '/alerts', label: 'Alerts', icon: AlertTriangle },
   { to: '/consent', label: 'Consent', icon: ShieldCheck },
