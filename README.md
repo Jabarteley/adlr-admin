@@ -1,32 +1,36 @@
-# React + TypeScript + Vite
+# Tuora Admin
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Internal admin dashboard for Tuora staff — not customer-facing. Built with
+Vite, React, TypeScript, and Supabase JS, talking to the same Supabase
+project as `new/ADLr-Backend` and `ADLr` (the mobile app).
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Build
+
+```bash
+npm run build
+```
+
+## Pages
+
+- `DashboardPage` — top-level overview.
+- `UsersPage` / `UserDetailPage` — account lookup and management.
+- `NetworksPage` / `NetworkDetailPage` — care network inspection.
+- `AdminsPage` — manage who has admin access.
+- `AlertsPage` — alert/escalation visibility.
+- `AuditLogPage` — audit trail.
+- `ConsentPage` — consent record review.
+- `PilotApplicationsPage` — US Family Pilot applicant list/status, backing
+  `pilot_applications` (see `new/ADLr-Backend/docs/kosi-pilot-tracking-integration.md`
+  for the pilot's full tracking plan).
+- `NewsletterPage` / `WaitlistPage` — marketing signups.
+- `SystemHealthPage` — backend/service health at a glance.
+- `LoginPage` — gated by `ProtectedRoute`/`AuthContext`.
+
+No automated test suite exists in this repo today.
